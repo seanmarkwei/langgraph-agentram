@@ -37,6 +37,25 @@ store.search(("memories", "user-1"))
 store.search(("memories", "user-1"), query="French")
 ```
 
+## Memory tools for any LangChain agent
+
+The store plugs into LangGraph's native memory slot. If you would rather give an agent memory it can call as tools, and have it work in plain LangChain too, use the tools:
+
+```python
+from langgraph_agentram import create_agentram_tools
+
+tools = create_agentram_tools(api_key="agentram_your_key_here")
+
+from langchain.agents import create_agent
+agent = create_agent("claude-sonnet-4-6", tools=tools)
+```
+
+`create_agentram_tools` returns four tools the agent can call: `save_memory`, `recall_memory`, `search_memory`, and `list_memories`. They are backed by the same AgentRAM store, so the same honest limits apply. Give separate agents separate namespaces to keep their memories apart:
+
+```python
+tools = create_agentram_tools(api_key="agentram_...", namespace=("memories", "user-1"))
+```
+
 ## How it maps to AgentRAM
 
 - A namespace tuple becomes an AgentRAM `agent_id`, joined with `/` (for example `("memories", "user-1")` becomes `memories/user-1`).

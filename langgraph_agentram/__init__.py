@@ -1,5 +1,10 @@
-"""AgentRAM-backed LangGraph BaseStore: hosted long-term memory, no vector database."""
-from .store import AgentRAMStore, AgentRAMError
+"""AgentRAM-backed long-term memory for LangGraph and LangChain.
 
-__all__ = ["AgentRAMStore", "AgentRAMError"]
-__version__ = "0.1.0"
+- AgentRAMStore: a LangGraph BaseStore backed by AgentRAM (no vector database).
+- create_agentram_tools: agent-callable memory tools for any LangChain agent.
+"""
+from .store import AgentRAMStore, AgentRAMError
+from .tools import create_agentram_tools
+
+__all__ = ["AgentRAMStore", "AgentRAMError", "create_agentram_tools"]
+__version__ = "0.2.0"

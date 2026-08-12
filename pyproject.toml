@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langgraph-agentram"
-version = "0.1.0"
-description = "AgentRAM-backed LangGraph BaseStore: hosted long-term memory for LangGraph agents, no vector database."
+version = "0.2.0"
+description = "AgentRAM-backed long-term memory for LangGraph and LangChain: a BaseStore plus agent-callable memory tools, no vector database."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -16,7 +16,7 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Intended Audience :: Developers",
 ]
-dependencies = ["langgraph>=0.2.0"]
+dependencies = ["langgraph>=0.2.0", "langchain-core>=0.3.0"]
 
 [project.urls]
 Homepage = "https://agentram.dev"

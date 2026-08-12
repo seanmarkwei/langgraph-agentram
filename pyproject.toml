@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langgraph-agentram"
+version = "0.1.0"
+description = "AgentRAM-backed LangGraph BaseStore: hosted long-term memory for LangGraph agents, no vector database."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sean Markwei" }]
+keywords = ["langgraph", "langchain", "agent-memory", "memory", "agentram", "basestore", "long-term-memory", "llm-memory"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Developers",
+]
+dependencies = ["langgraph>=0.2.0"]
+
+[project.urls]
+Homepage = "https://agentram.dev"
+Repository = "https://github.com/seanmarkwei/langgraph-agentram"
+Issues = "https://github.com/seanmarkwei/langgraph-agentram/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langgraph_agentram"]
